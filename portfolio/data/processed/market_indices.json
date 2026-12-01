@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-01T07:55:30.661574Z",
+  "generated": "2026-12-01T07:56:04.269480Z",
   "usa_market": {
     "status": "CLOSED",
     "indices": {
@@ -22,25 +22,25 @@
     "status": "OPEN",
     "indices": {
       "nifty_50": {
-        "current": 25897.15,
+        "current": 25903.5,
         "prev_close": 26150.55,
-        "change": -253.4,
-        "change_pct": -0.97
+        "change": -247.05,
+        "change_pct": -0.94
       },
       "sensex": {
-        "current": 84405.39,
+        "current": 84435.19,
         "prev_close": 85021.02,
-        "change": -615.63,
-        "change_pct": -0.72
+        "change": -585.83,
+        "change_pct": -0.69
       }
     },
-    "timestamp": "2026-12-01T07:54:07.575678Z"
+    "timestamp": "2026-12-01T07:56:04.830328Z"
   },
-  "fx_rate": 92.23,
+  "fx_rate": 92.225,
   "malabar_gold_qatar": {
     "rate_22k_qar_per_g": 407.5,
     "rate_24k_qar_per_g": 440.0,
     "source_updated_time": "01/12/2026 09:46 AM",
-    "fetched": "2026-12-01T07:54:09.573954Z"
+    "fetched": "2026-12-01T07:56:06.097139Z"
   }
 }

@@ -121,7 +121,8 @@ US_HOLDINGS = [
     "HWM",
     "IPHA",
     "MTSI",
-    "AMAT"
+    "AMAT",
+    "MPC"
 ]
 # Watchlist tickers are loaded dynamically from portfolio/data/watchlist.json
 # each cycle (see load_watchlist_tickers()) — no code edit needed when user adds via UI.

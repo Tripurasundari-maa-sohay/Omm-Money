@@ -49,6 +49,8 @@ SECTOR_MAP: dict[str, str] = {
     "NOW":  "Technology",             "TTE":  "Energy",
     "EWY":  "ETF",                    "HUMN": "ETF",
     "VOOG": "ETF",
+    "MPC": "Energy",
+    "NVDA": "Information Technology",
     "AMAT": "Information Technology",
     "MTSI": "Information Technology",
     "IPHA": "Health Care",

@@ -1,22 +1,22 @@
 {
-  "generated": "2026-12-11T14:30:05.556700Z",
+  "generated": "2026-12-11T14:31:40.731333Z",
   "usa_market": {
-    "status": "RESET",
+    "status": "OPEN",
     "indices": {
       "snp_500": {
-        "current": 7046.57,
-        "prev_close": 7258.07,
-        "change": -211.5,
-        "change_pct": -2.91
+        "current": 7052.69,
+        "prev_close": 7046.57,
+        "change": 6.12,
+        "change_pct": 0.09
       },
       "nasdaq": {
-        "current": 23334.34,
-        "prev_close": 24063.383,
-        "change": -729.04,
-        "change_pct": -3.03
+        "current": 23425.367,
+        "prev_close": 23334.34,
+        "change": 91.03,
+        "change_pct": 0.39
       }
     },
-    "timestamp": "2026-12-11T14:29:41.544852Z"
+    "timestamp": "2026-12-11T14:31:42.442327Z"
   },
   "india_market": {
     "status": "CLOSED",

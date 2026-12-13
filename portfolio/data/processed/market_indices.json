@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-13T23:36:05.937996Z",
+  "generated": "2026-12-13T23:36:33.804818Z",
   "usa_market": {
     "status": "CLOSED",
     "indices": {
@@ -9,9 +9,14 @@
         "change": 19.6,
         "change_pct": 0.28
       },
-      "nasdaq": null
+      "nasdaq": {
+        "current": 23587.96,
+        "prev_close": 23334.3,
+        "change": 253.66,
+        "change_pct": 1.09
+      }
     },
-    "timestamp": "2026-12-13T23:34:45.261155Z"
+    "timestamp": "2026-12-13T23:36:35.656341Z"
   },
   "india_market": {
     "status": "CLOSED",

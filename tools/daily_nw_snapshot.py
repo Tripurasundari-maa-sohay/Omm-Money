@@ -149,14 +149,19 @@ def compute_nw(seed, prices_data, cost, fx_rate_live):
     gold_rate = seed.get("gold_rate_inr_per_gram", 8500)
     jewel_g   = a.get("gold_jewellery_grams", 0)
     jewel_22k = a.get("jewel_22k_rate_inr_per_g", 0) or 0
-    jewel_rate = jewel_22k if jewel_22k > 0 else gold_rate
+    indices   = read_local_json(PATHS["indices"], {}) or {}
+    live_qar  = (indices.get("malabar_gold_qatar") or {}).get("rate_22k_qar_per_g") or 0
+    qatar_22k = live_qar * qar_to_inr
+    # Manual overrides expire after 24h, same as index.html
+    fresh     = lambda k: (time.time() * 1000 - (a.get(k, 0) or 0)) < 86400000
+    jewel_rate = (jewel_22k if jewel_22k > 0 and fresh("jewel_22k_rate_set_at") else 0) or qatar_22k or gold_rate
     jewel_inr = jewel_g * jewel_rate
 
     malabar_g    = a.get("malabar_grams", 0)
-    live_qar = ((read_local_json(PATHS["indices"], {}) or {}).get("malabar_gold_qatar") or {}).get("rate_22k_qar_per_g") or 0
-    malabar_rate = a.get("malabar_rate_inr_per_g") or live_qar * qar_to_inr or gold_rate
+    malabar_manual = a.get("malabar_rate_inr_per_g", 0) or 0
+    malabar_rate = (malabar_manual if fresh("malabar_rate_set_at") else 0) or qatar_22k or gold_rate
     malabar_inr  = malabar_g * malabar_rate
-    senco_inr    = (a.get("senco_grams", 0) or 0) * (a.get("senco_rate_inr_per_g", 0) or gold_rate)
+    senco_inr    = (a.get("senco_grams", 0) or 0) * ((indices.get("senco_gold_kolkata") or {}).get("rate_22k_inr_per_g") or a.get("senco_rate_inr_per_g", 0) or gold_rate)
 
     # F&O corpus = cash + margin used (index.html sums BOTH; snapshot was
     # missing fo_margin_used → ~₹59L undercount; fixed 2026-06-10).

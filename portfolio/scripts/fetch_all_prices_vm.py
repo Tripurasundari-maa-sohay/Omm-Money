@@ -21,6 +21,7 @@ Usage:
 """
 
 import json, os, sys, time, base64, math, requests
+import re
 from datetime import datetime, timezone, timedelta
 
 # ── Config ────────────────────────────────────────────────────────────────
@@ -458,6 +459,18 @@ def fetch_malabar_gold_qatar():
         print(f"  Malabar gold rate: {e}", file=sys.stderr)
         return None
 
+def fetch_senco_gold_india():
+    """22K INR/g for Kolkata from Senco's public rate page. None if not parseable."""
+    try:
+        r = requests.get("https://sencogoldanddiamonds.com/gold-rate-today/kolkata",
+                         headers={"User-Agent": "Mozilla/5.0", "Accept-Language": "en-IN"}, timeout=10)
+        m = re.search(r"22K gold rate in Kolkata is \u20b9\s*([\d,]+)", r.text) if r.status_code == 200 else None
+        rate = float(m.group(1).replace(",", "")) if m else 0
+        return {"rate_22k_inr_per_g": rate} if 5000 < rate < 30000 else None
+    except Exception as e:
+        print(f"  Senco gold rate: {e}", file=sys.stderr)
+        return None
+
 def build_indices_payload(existing: dict) -> dict:
     """Build market_indices.json payload. Refreshes the markets relevant to
     MODE; preserves the other market block + keys from existing file."""
@@ -509,6 +522,19 @@ def build_indices_payload(existing: dict) -> dict:
             print(f"  Malabar QA → 22K {malabar['rate_22k_qar_per_g']} QAR/g  [gold]")
         elif "malabar_gold_qatar" not in out:
             out["malabar_gold_qatar"] = None
+
+        # Senco India rate: the page is large and the rate is daily, so refetch every 6h only
+        last = (out.get("senco_gold_kolkata") or existing.get("senco_gold_kolkata") or {})
+        try:
+            age = (datetime.now(timezone.utc) - datetime.fromisoformat(last["fetched"].replace("Z", "+00:00"))).total_seconds()
+        except Exception:
+            age = 1e9
+        senco = fetch_senco_gold_india() if age > 6 * 3600 else None
+        if senco:
+            last = {**senco, "fetched": datetime.now(timezone.utc).isoformat().replace("+00:00", "Z")}
+            print(f"  Senco Kolkata → 22K ₹{senco['rate_22k_inr_per_g']:.0f}/g  [gold]")
+        if last:
+            out["senco_gold_kolkata"] = last
 
     return out
 

@@ -293,8 +293,8 @@
       </div>
       <div class="lm-stat">
         <div class="lm-label">Interest saved</div>
-        <div class="lm-val" id="lm-int-saved">~₹32.5L</div>
-        <div class="lm-sub">from prepayments</div>
+        <div class="lm-val" id="lm-int-saved">—</div>
+        <div class="lm-sub">vs running to contract end</div>
       </div>
       <div class="lm-stat" id="apt-crossover-tile">
         <div class="lm-label">Interest crossover</div>
@@ -308,13 +308,13 @@
     <!-- Key facts -->
     <div class="lm-section">Loan details</div>
     <div class="lm-row"><span class="lm-rk">Bank</span><span class="lm-rv">Canara Bank</span></div>
-    <div class="lm-row"><span class="lm-rk">Rate (implied)</span><span class="lm-rv">7.99% p.a.</span></div>
+    <div class="lm-row"><span class="lm-rk">Rate (Canara portal)</span><span class="lm-rv" id="lm-rate">—</span></div>
     <div class="lm-row"><span class="lm-rk">Contract end</span><span class="lm-rv">Mar 2051 · Sr 360</span></div>
-    <div class="lm-row"><span class="lm-rk">Forecasted payoff</span><span class="lm-rv" style="color:var(--gain,#4ecf82)">Aug 2040 · 171 mo left</span></div>
-    <div class="lm-row"><span class="lm-rk">Saved vs contract</span><span class="lm-rv" style="color:var(--gold)">~10.6 yrs ahead</span></div>
+    <div class="lm-row"><span class="lm-rk">Forecasted payoff</span><span class="lm-rv" style="color:var(--gain,#4ecf82)" id="lm-payoff">—</span></div>
+    <div class="lm-row"><span class="lm-rk">Saved vs contract</span><span class="lm-rv" style="color:var(--gold)" id="lm-saved">—</span></div>
     <div class="lm-row" id="apt-prepay-row" style="display:none"><span class="lm-rk">With extra prepayment</span><span class="lm-rv" id="apt-prepay-date" style="color:var(--gold)">—</span></div>
-    <div class="lm-row"><span class="lm-rk">Current EMI</span><span class="lm-rv">₹36,387/mo (avg paid ₹38,125)</span></div>
-    <div class="lm-row"><span class="lm-rk">Interest paid (ITD)</span><span class="lm-rv">₹19.27L</span></div>
+    <div class="lm-row"><span class="lm-rk">Current EMI</span><span class="lm-rv" id="lm-emi">—</span></div>
+    <div class="lm-row"><span class="lm-rk">Interest paid (ITD)</span><span class="lm-rv" id="lm-itd">—</span></div>
 
     <!-- Prepayment simulator -->
     <div class="lm-section">Prepayment simulator</div>
@@ -332,7 +332,7 @@
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px">
       <div>
         <div style="font-size:10px;color:var(--text-dim);margin-bottom:3px;letter-spacing:1px">INTEREST RATE % p.a.</div>
-        <input type="number" id="apt-sched-rate" value="7.99" min="1" max="20" step="0.1"
+        <input type="number" id="apt-sched-rate" value="8.85" min="1" max="20" step="0.1"
           style="width:100%;background:var(--bg3);border:1px solid var(--border2);border-radius:6px;color:var(--text);padding:6px 8px;font-size:13px;font-family:inherit"
           oninput="ODIN.buildAptSched()">
       </div>
@@ -380,27 +380,22 @@
       </div>
     </div>
 
-    <!-- EID pause banner -->
-    <div style="background:rgba(212,168,76,0.1);border:1px solid var(--gold-dim);border-radius:8px;padding:8px 12px;margin-bottom:14px;font-size:12px;color:var(--gold)">
-      ⏸ EID PROMOTION: May + Jun 2026 EMI paused (no penalty). Interest accrued: <b>QAR 2,037</b>. Resumes Jul 2026.
-    </div>
-
     <!-- Stat grid -->
     <div class="lm-stat-grid">
       <div class="lm-stat highlight">
-        <div class="lm-label">Outstanding (post-pause)</div>
+        <div class="lm-label">Outstanding</div>
         <div class="lm-val" id="lc-outstanding">QAR 2,73,157</div>
-        <div class="lm-sub">incl. 2-mo interest</div>
+        <div class="lm-sub">last statement</div>
       </div>
       <div class="lm-stat good">
-        <div class="lm-label">Original payoff</div>
-        <div class="lm-val">Jan 2030</div>
-        <div class="lm-sub">Now Mar 2030 (pause +2mo)</div>
+        <div class="lm-label">Payoff at EMI</div>
+        <div class="lm-val" id="lc-payoff">—</div>
+        <div class="lm-sub" id="lc-payoff-sub"></div>
       </div>
       <div class="lm-stat">
         <div class="lm-label">EMIs paid</div>
-        <div class="lm-val">5</div>
-        <div class="lm-sub">Dec 25 – Apr 26</div>
+        <div class="lm-val" id="lc-paid-count">—</div>
+        <div class="lm-sub">since Dec 2025 · May, Jun paused</div>
       </div>
       <div class="lm-stat">
         <div class="lm-label">Principal repaid</div>
@@ -412,16 +407,16 @@
     <!-- Key facts -->
     <div class="lm-section">Loan details</div>
     <div class="lm-row"><span class="lm-rk">Bank</span><span class="lm-rv">Doha Bank</span></div>
-    <div class="lm-row"><span class="lm-rk">Rate</span><span class="lm-rv">4.5% p.a. (flat reducing)</span></div>
-    <div class="lm-row"><span class="lm-rk">EMI</span><span class="lm-rv">QAR 6,851/mo</span></div>
-    <div class="lm-row"><span class="lm-rk">Maturity (original)</span><span class="lm-rv">Jan 2030</span></div>
-    <div class="lm-row"><span class="lm-rk">Maturity (after pause)</span><span class="lm-rv">Mar 2030</span></div>
+    <div class="lm-row"><span class="lm-rk">Rate</span><span class="lm-rv" id="lc-rate">—</span></div>
+    <div class="lm-row"><span class="lm-rk">EMI</span><span class="lm-rv" id="lc-emi">—</span></div>
+    <div class="lm-row"><span class="lm-rk">Planned payoff</span><span class="lm-rv" id="lc-plan-end">—</span></div>
+    <div class="lm-row"><span class="lm-rk">Bank maturity</span><span class="lm-rv" id="lc-maturity">—</span></div>
     <div class="lm-row" id="lc-prepay-row" style="display:none"><span class="lm-rk">With extra prepayment</span><span class="lm-rv" id="lc-prepay-date" style="color:var(--gold)">—</span></div>
-    <div class="lm-row"><span class="lm-rk">Interest crossover</span><span class="lm-rv"><span id="lc-crossover-actual">—</span> <span style="color:var(--text-dim);font-size:10px">(contract ~Feb 2029)</span> <span id="lc-crossover-slider" style="color:var(--gold);font-size:11px"></span></span></div>
+    <div class="lm-row"><span class="lm-rk">Interest crossover</span><span class="lm-rv"><span id="lc-crossover-actual">—</span> <span id="lc-crossover-slider" style="color:var(--gold);font-size:11px"></span></span></div>
     <div class="lm-row"><span class="lm-rk">Total future interest</span><span class="lm-rv" id="lc-fut-int">QAR 23,273</span></div>
 
     <!-- Prepayment simulator -->
-    <div class="lm-section">Prepayment simulator (from Jul 2026)</div>
+    <div class="lm-section">Prepayment simulator</div>
     <div style="font-size:11px;color:var(--text-dim);margin-bottom:8px">Extra payment per month beyond EMI of QAR 6,851:</div>
     <div class="lm-sim-row">
       <span style="font-size:12px;color:var(--text-dim)">QAR 0</span>
@@ -429,9 +424,9 @@
       <span style="font-size:12px;color:var(--text-dim)">QAR 5k</span>
       <span class="lm-sim-val" id="lc-sim-extra">QAR 0</span>
     </div>
-    <div class="lm-sim-result" id="lc-sim-result">→ Without extra: payoff Mar 2030</div>
+    <div class="lm-sim-result" id="lc-sim-result">→</div>
     <div style="margin-top:8px;font-size:11px;color:var(--text-dim);border-top:1px solid var(--border);padding-top:8px">
-      💡 Low-rate loan (4.5%). Prepaying apartment loan (7.99%) saves more interest per rupee.
+      💡 Low-rate loan (5%). Prepaying apartment loan (8.85%) saves more interest per rupee.
     </div>
 
     <!-- Amortization schedule with tweakable rate + prepayment -->
@@ -439,7 +434,7 @@
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px">
       <div>
         <div style="font-size:10px;color:var(--text-dim);margin-bottom:3px;letter-spacing:1px">INTEREST RATE % p.a.</div>
-        <input type="number" id="lc-sched-rate" value="4.5" min="1" max="20" step="0.1"
+        <input type="number" id="lc-sched-rate" value="5" min="1" max="20" step="0.1"
           style="width:100%;background:var(--bg3);border:1px solid var(--border2);border-radius:6px;color:var(--text);padding:6px 8px;font-size:13px;font-family:inherit"
           oninput="ODIN.buildLCSched()">
       </div>
@@ -1385,12 +1380,21 @@ const ODIN = (() => {
         S.portfolio.malabar_qar_live = malabarQar;
         localStorage.setItem('portfolio_malabar_qar_live', malabarQar);
       }
+      const sencoInr = j.senco_gold_kolkata?.rate_22k_inr_per_g;
+      if (sencoInr > 0) {
+        S.portfolio.senco_inr_live = sencoInr;
+        localStorage.setItem('portfolio_senco_inr_live', sencoInr);
+      }
     } catch (e) {
       console.warn('Portfolio FX load failed, using seed', e);
     }
     if (!S.portfolio.malabar_qar_live) {
       const cached = parseFloat(localStorage.getItem('portfolio_malabar_qar_live'));
       if (Number.isFinite(cached)) S.portfolio.malabar_qar_live = cached;
+    }
+    if (!S.portfolio.senco_inr_live) {
+      const cachedSenco = parseFloat(localStorage.getItem('portfolio_senco_inr_live'));
+      if (Number.isFinite(cachedSenco)) S.portfolio.senco_inr_live = cachedSenco;
     }
   }
 
@@ -1437,7 +1441,9 @@ const ODIN = (() => {
         if (h.tk === 'GLDM') goldUsdSum += val;
       }
       // Add US cash from trading account
-      const usCash = cost.us?.cash || 0;
+      // Per-broker cash is what trade syncs maintain; the top-level us.cash goes stale
+      const brokers = Object.values(cost.us?.brokers || {});
+      const usCash = brokers.length ? brokers.reduce((t, b) => t + (b?.cash || 0), 0) : (cost.us?.cash || 0);
       S.portfolio.us_cash_usd = usCash;
       S.portfolio.us_stocks_usd = usSum + usCash;
       S.portfolio.us_tickers    = usCount;
@@ -1502,20 +1508,20 @@ const ODIN = (() => {
     const intlGoldRate = S.portfolio.intl_gold_usd_oz
       ? (S.portfolio.intl_gold_usd_oz * fx.usd_to_inr) / 31.1035
       : indiaGoldRate;
-    // 22K rate: manual override (max 24h old), else estimate from 24K spot × purity × retail premium.
+    // Jewellery and Malabar follow the Qatar 22K rate (manual override lasts 24h); Senco follows India.
     const jewelManualRate = manualRateFresh('jewel_22k_rate_set_at') ? num('jewel_22k_rate_inr_per_g', 0) : 0;
-    const jewel22kRate = jewelManualRate > 0 ? jewelManualRate : indiaGoldRate * 0.9167 * 1.05;
     const malabarManualRate = manualRateFresh('malabar_rate_set_at') ? num('malabar_rate_inr_per_g', 0) : 0;
     const malabarLiveInr = S.portfolio.malabar_qar_live ? S.portfolio.malabar_qar_live * fx.qar_to_inr : null;
+    const jewel22kRate = jewelManualRate > 0 ? jewelManualRate : (malabarLiveInr || indiaGoldRate * 0.9167 * 1.05);
     const malabarRate = malabarManualRate > 0 ? malabarManualRate
                        : malabarLiveInr ? malabarLiveInr
                        : indiaGoldRate * 0.9167 * 1.05;
 
     const jewel_inr        = jewel_g * jewel22kRate;         // jewellery valued at 22K India rate
     const malabar_inr      = malabar_g * malabarRate;        // Malabar scheme valued at 22K India retail
-    // Senco plan: 22K India (Kolkata) store rate entered by hand; falls back to the estimate
+    // Senco plan: Senco's own Kolkata 22K rate, fetched by the VM price script
     const senco_g          = num('senco_grams', a.senco_grams || 0);
-    const sencoRate        = num('senco_rate_inr_per_g', a.senco_rate_inr_per_g || 0) || indiaGoldRate * 0.9167 * 1.05;
+    const sencoRate        = S.portfolio.senco_inr_live || a.senco_rate_inr_per_g || indiaGoldRate * 0.9167 * 1.05;
     const senco_inr        = senco_g * sencoRate;
     const apt_mkt          = num('apartment_market_value', a.apartment_market_value || 0);
     const lc_qar           = num('land_cruiser_resale_qar', a.land_cruiser_resale_qar || 0);
@@ -1725,7 +1731,7 @@ const ODIN = (() => {
     const eqTotalVal = v.india_stocks_inr + v.us_stocks_inr + v.fo_inr + v.india_mutual_fund_inr;
     document.getElementById('a-eq-tot').textContent       = fmtINR(eqTotalVal);
 
-    const jSrc = manualRateFresh('jewel_22k_rate_set_at') ? 'manual' : 'est';
+    const jSrc = manualRateFresh('jewel_22k_rate_set_at') ? 'manual' : (S.portfolio.malabar_qar_live ? 'Qatar live' : 'est');
     document.getElementById('jewel-22k-rate-box').textContent = `₹${Math.round(v.jewel22kRate).toLocaleString('en-IN')}/g (${jSrc})`;
     document.getElementById('jewel-rate').textContent    = `(${v.jewel_g.toFixed(0)}g · 22K ₹${Math.round(v.jewel22kRate).toLocaleString('en-IN')}/g · ${jSrc})`;
     const mSrc = manualRateFresh('malabar_rate_set_at') ? 'manual' : (S.portfolio.malabar_qar_live ? 'live' : 'est');
@@ -1733,7 +1739,7 @@ const ODIN = (() => {
     document.getElementById('a-jewel').textContent       = fmtINR(v.jewel_inr);
     document.getElementById('a-malabar').textContent     = fmtINR(v.malabar_inr);
     document.getElementById('a-gold-tot').textContent    = fmtINR(v.jewel_inr + v.malabar_inr + v.senco_inr);
-    document.getElementById('senco-rate').textContent = `(${v.senco_g.toFixed(3)}g · 22K ₹${Math.round(v.sencoRate).toLocaleString('en-IN')}/g · India${S.seed.assets.senco_rate_date ? ' ' + S.seed.assets.senco_rate_date : ''})`;
+    document.getElementById('senco-rate').textContent = `(${v.senco_g.toFixed(3)}g · 22K ₹${Math.round(v.sencoRate).toLocaleString('en-IN')}/g · ${S.portfolio.senco_inr_live ? 'India live' : 'India, saved'})`;
     document.getElementById('a-senco').textContent  = fmtINR(v.senco_inr);
 
     document.getElementById('a-apt-mkt').textContent  = fmtINR(v.apt_mkt);
@@ -2825,7 +2831,6 @@ const ODIN = (() => {
     { key: 'gold_jewellery_grams',     label: 'Gold Jewellery Grams',          ccy: 'g',   section: 'Gold' },
     { key: 'malabar_grams',            label: 'Malabar Plan Grams',            ccy: 'g',   section: 'Gold' },
     { key: 'senco_grams',              label: 'Senco Plan Grams',              ccy: 'g',   section: 'Gold' },
-    { key: 'senco_rate_inr_per_g',     label: 'Senco 22K Rate (India)',        ccy: 'INR', section: 'Gold' },
     { key: 'apartment_market_value',   label: 'Apartment Market Value (★)',    ccy: 'INR', section: 'Real Estate' },
     { key: 'land_cruiser_resale_qar',  label: 'LC Resale Value (★ quarterly)', ccy: 'QAR', section: 'Vehicles' },
     { key: 'gratuity_qar',             label: 'Gratuity Accumulated',          ccy: 'QAR', section: 'Retirement' }
@@ -3243,6 +3248,7 @@ const ODIN = (() => {
   // when async sources (FX, portfolio prices, repo history, Firebase) arrive.
   async function init() {
     _loadTheme();
+    loadCanara();
     _applyCcyButton();
     _wireTabs();
 
@@ -3302,7 +3308,7 @@ const ODIN = (() => {
     const getJewelRate = () => {
       const v = view();
       const per10g = Math.round(v.jewel22kRate * 10);
-      const src = manualRateFresh('jewel_22k_rate_set_at') ? '(manual)' : '(est)';
+      const src = manualRateFresh('jewel_22k_rate_set_at') ? '(manual)' : (S.portfolio.malabar_qar_live ? '(live · Qatar)' : '(est)');
       return `₹${per10g.toLocaleString('en-IN')}/10g ${src}`;
     };
 
@@ -3349,7 +3355,52 @@ const ODIN = (() => {
   }
 
   // ── LOAN ANALYTICS MODAL ─────────────────────────────────────────────────
-  function openLoanModal() {
+  // Canara figures come from the loan dashboard (loans-black.vercel.app); these are rate and EMI have fallbacks
+  const CANARA = { rate: 0.0885, emi: 38713, itd: null, avg12: null, planned: null, live: false };
+  const DOHA = { rate: 0.05, emi: 6851, paid: 11, maturity: 'Feb 2030', planEnd: 'Nov 2029' };
+  const MONTHS = ['','Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  async function loadCanara() {
+    try {
+      const html = await (await fetch('https://loans-black.vercel.app/', { cache: 'no-store' })).text();
+      const k = html.match(/const CANARA_RATE = ([\d.]+), CANARA_EMI = (\d+)/);
+      if (k) { CANARA.rate = +k[1]; CANARA.emi = +k[2]; }
+      const d = html.match(/^const d = (\[.*?\]);/m);
+      if (d) {
+        const rows = JSON.parse(d[1]);
+        CANARA.itd   = rows.reduce((t, r) => t + r.interest, 0);
+        CANARA.avg12 = rows.slice(-12).reduce((t, r) => t + r.payment, 0) / 12;
+        CANARA.live  = true;
+      }
+      const pl = html.match(/^const planned = (\[.*?\]);/m);
+      if (pl) CANARA.planned = JSON.parse(pl[1]);
+      const dr = html.match(/const DOHA_RATE = ([\d.]+)/);
+      if (dr) DOHA.rate = +dr[1];
+      const emis = html.match(/const dohaEmi = \[([\s\S]*?)\];/);
+      if (emis) {
+        DOHA.paid = (emis[1].match(/status:'paid'/g) || []).length || DOHA.paid;
+        const amt = emis[1].match(/amount:([\d.]+), status:'paid'/);
+        if (amt) DOHA.emi = +amt[1];
+      }
+      const dp = html.match(/const dohaPlanned = \[([\s\S]*?)\];/);
+      const ends = dp && dp[1].match(/m:'(\d{4})-(\d{2})'/g);
+      if (ends) { const e = ends[ends.length - 1]; DOHA.planEnd = MONTHS[+e.slice(8, 10)] + ' ' + e.slice(3, 7); }
+      const mat = html.match(/bank maturity \d+ (\w{3} \d{4})/);
+      if (mat) DOHA.maturity = mat[1];
+    } catch (e) { console.warn('Loan dashboard unreachable, using saved figures', e); }
+  }
+  // Month n payments from today (n = 1 is next month)
+  function monthAhead(n) {
+    const t = new Date(), m = t.getMonth() + n;
+    const yr = t.getFullYear() + Math.floor(m / 12), mo = (m % 12) + 1;
+    return { yr, mo, label: `${MONTHS[mo]} ${yr}` };
+  }
+  function payoffMonths(balance, pmt, r) {
+    if (pmt <= balance * r) return 9999;
+    return Math.ceil(-Math.log(1 - r * balance / pmt) / Math.log(1 + r));
+  }
+
+  async function openLoanModal() {
+    await loadCanara();
     const v = view();
     const ORIG_LOAN   = 4998000;
     const APT_VALUE   = v.apt_mkt || 6500000;
@@ -3358,34 +3409,41 @@ const ODIN = (() => {
     const pct         = (repaid / ORIG_LOAN * 100).toFixed(1);
     const equity      = APT_VALUE - outstanding;
     const ltv         = (outstanding / APT_VALUE * 100).toFixed(1);
-    // Scheduled balance at Sr 62 (May 2026) from amortization PDF
-    const SCHED_NOW   = 4664383;
-    const ahead       = SCHED_NOW - outstanding;
-    // Yrs ahead: from schedule Sr 62 (May 2026). Outstanding maps to ~Sr 172 (Jul 2035).
-    // Each Sr = 1 month. (172 - 62) / 12 = 9.17 yrs.
-    // Derive dynamically: find where outstanding sits on schedule by monthly reduction.
-    const APT_MONTHLY_RATE = 7.989 / 100 / 12;
-    // Equivalent schedule position: how many months of scheduled payments would reduce
-    // balance from SCHED_62 to outstanding, at scheduled EMI 36387
-    const APT_SCHED_EMI = 36387;
-    const schedMonthsAhead = Math.round(
-      Math.log(1 - APT_MONTHLY_RATE * (SCHED_NOW - outstanding) / APT_SCHED_EMI) /
-      Math.log(1 + APT_MONTHLY_RATE) * -1
-    );
-    const yrsAhead = (schedMonthsAhead / 12).toFixed(1);
+    const set = (id, t) => { const el = document.getElementById(id); if (el) el.textContent = t; };
+    const r = CANARA.rate / 12;
+    const months = payoffMonths(outstanding, CANARA.emi, r);
+    const nowKey = new Date().toISOString().slice(0, 7);
+    const plan = CANARA.planned;
+    const planRow = plan && (plan.filter(x => x.m <= nowKey).pop() || plan[0]);
+    const ahead = planRow ? planRow.b - outstanding : 0;
+    const contractEnd = { yr: 2051, mo: 3 };
+    const end = monthAhead(months);
+    const yrsSaved = ((contractEnd.yr - end.yr) * 12 + (contractEnd.mo - end.mo)) / 12;
+    set('lm-rate', (CANARA.rate * 100).toFixed(2) + '% p.a.');
+    set('lm-payoff', `${end.label} · ${months} mo left`);
+    set('lm-saved', `~${yrsSaved.toFixed(1)} yrs ahead`);
+    set('lm-emi', `₹${CANARA.emi.toLocaleString('en-IN')}/mo` + (CANARA.avg12 ? ` (avg paid ₹${Math.round(CANARA.avg12).toLocaleString('en-IN')}, last 12 mo)` : ''));
+    set('lm-itd', CANARA.itd ? `₹${(CANARA.itd / 1e5).toFixed(2)}L` : '—');
+    if (plan) {
+      const contractInt = plan.reduce((t, x) => t + x.i, 0);
+      const projected = CANARA.itd + Math.max(0, CANARA.emi * months - outstanding);
+      set('lm-int-saved', `~₹${((contractInt - projected) / 1e5).toFixed(1)}L`);
+      const cross = plan.find(x => x.p >= x.i);
+      if (cross) set('apt-crossover-contract', `contract: ${MONTHS[+cross.m.slice(5)]} ${cross.m.slice(0, 4)}`);
+    }
 
     document.getElementById('lm-pct-label').textContent       = pct + '% paid off';
     document.getElementById('lm-bar-fill').style.width        = pct + '%';
     document.getElementById('lm-remaining-label').textContent = 'Remaining: ₹' + (outstanding/1e5).toFixed(2) + 'L';
     document.getElementById('lm-ahead').textContent           = '₹' + (ahead/1e5).toFixed(2) + 'L';
-    document.getElementById('lm-ahead-sub').textContent       = '~' + yrsAhead + ' yrs ahead of schedule';
+    document.getElementById('lm-ahead-sub').textContent       = ahead >= 0 ? 'below the planned balance' : 'above the planned balance';
     document.getElementById('lm-equity').textContent          = '₹' + (equity/1e5).toFixed(2) + 'L';
     document.getElementById('lm-ltv').textContent             = 'LTV ' + ltv + '%';
 
     // Reset simulator + build schedule
     document.getElementById('lm-sim-slider').value = 0;
     updateLoanSim();
-    document.getElementById('apt-sched-rate').value  = 7.99;
+    document.getElementById('apt-sched-rate').value  = (CANARA.rate * 100).toFixed(2);
     document.getElementById('apt-sched-extra').value = 0;
     buildAptSched();
 
@@ -3397,15 +3455,15 @@ const ODIN = (() => {
     const v           = view();
     const aptLoan     = v.loans.find(l => l.id === 'apartment') || {};
     const principal   = aptLoan.outstanding || 3880624;
-    const rateAnnual  = parseFloat(document.getElementById('apt-sched-rate').value)  || 7.99;
+    const rateAnnual  = parseFloat(document.getElementById('apt-sched-rate').value)  || CANARA.rate * 100;
     const extraPmt    = parseFloat(document.getElementById('apt-sched-extra').value) || 0;
     const r           = rateAnnual / 100 / 12;
-    const BASE_PMT    = 38125;   // avg actual monthly payment last 13m
+    const BASE_PMT    = CANARA.emi;
     const pmt         = BASE_PMT + extraPmt;
     const mn          = ['','Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 
     let bal = principal, rows = [], totalInt = 0, crossoverRow = null;
-    let yr = 2026, mo = 6; // Jun 2026 (next payment after May)
+    let { yr, mo } = monthAhead(1);
     let rowNum = 0;
     while (bal > 0.01 && rowNum < 600) {
       rowNum++;
@@ -3421,7 +3479,7 @@ const ODIN = (() => {
     }
 
     const last = rows[rows.length - 1];
-    const payoffLabel = last ? `${mn[last.mo === 1 ? 12 : last.mo - 1]} ${last.mo === 1 ? last.yr - 1 : last.yr}` : '—';
+    const payoffLabel = last ? `${mn[last.mo]} ${last.yr}` : '—';
     document.getElementById('apt-sched-summary').textContent =
       `${rows.length} payments · payoff ${payoffLabel} · total interest ₹${Math.round(totalInt/1000)}k` +
       (crossoverRow ? ` · ✦ principal>interest from payment ${crossoverRow} (${mn[rows[crossoverRow-1].mo]} ${rows[crossoverRow-1].yr})` : '');
@@ -3480,22 +3538,14 @@ const ODIN = (() => {
   function updateLoanSim() {
     const outstanding  = (view().apt_loan) || 3880624;
     const extra        = parseInt(document.getElementById('lm-sim-slider').value) || 0;
-    const BASE_PMT     = 38125;
-    const APT_RATE     = parseFloat(document.getElementById('apt-sched-rate')?.value) || 7.99;
+    const BASE_PMT     = CANARA.emi;
+    const APT_RATE     = parseFloat(document.getElementById('apt-sched-rate')?.value) || CANARA.rate * 100;
     const r            = APT_RATE / 100 / 12;
     const fmt          = n => '₹' + (n/1000).toFixed(0) + 'k';
     const mn           = ['','Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 
-    // Proper amortizing formula for both baseline and with-extra
-    function amortMonths(pmt) {
-      if (pmt <= outstanding * r) return 9999;
-      return Math.ceil(-Math.log(1 - r * outstanding / pmt) / Math.log(1 + r));
-    }
-    function payoffDate(months) {
-      const yr  = 2026 + Math.floor((4 + months) / 12);
-      const mth = ((4 + months) % 12) + 1;
-      return { yr, mth, label: `${mn[mth]} ${yr}` };
-    }
+    const amortMonths = pmt => payoffMonths(outstanding, pmt, r);
+    const payoffDate = monthAhead;
 
     const m0  = amortMonths(BASE_PMT);
     const mx  = amortMonths(BASE_PMT + extra);
@@ -3507,7 +3557,7 @@ const ODIN = (() => {
     document.getElementById('lm-sim-result').textContent =
       extra > 0
         ? `→ Payoff ${pdx.label} · saves ${savedYrs} yrs vs forecast`
-        : `→ At current pace (~₹${(BASE_PMT/1000).toFixed(0)}k/mo), payoff ${pd0.label} (${(m0/12).toFixed(1)} yrs)`;
+        : `→ At the EMI of ₹${(BASE_PMT/1000).toFixed(1)}k/mo, payoff ${pd0.label} (${(m0/12).toFixed(1)} yrs)`;
 
     // Sync slider → schedule table + dynamic detail rows
     document.getElementById('apt-sched-extra').value = extra;
@@ -3524,15 +3574,13 @@ const ODIN = (() => {
   }
 
   // ── LC LOAN ANALYTICS MODAL ──────────────────────────────────────────────
-  const LC_MONTHLY_RATE = 4.5 / 100 / 12;
-  const LC_EMI          = 6851;
   const LC_ORIG         = 300000;
 
   function _lcAmortize(principal, extra) {
     let bal = principal, totalInt = 0, months = 0;
-    const pmt = LC_EMI + extra;
+    const pmt = DOHA.emi + extra;
     while (bal > 0.01 && months < 600) {
-      const int = bal * LC_MONTHLY_RATE;
+      const int = bal * DOHA.rate / 12;
       totalInt += int;
       bal -= Math.min(pmt - int, bal);
       months++;
@@ -3544,15 +3592,14 @@ const ODIN = (() => {
     const v = view();
     const lcLoan     = v.loans.find(l => l.id === 'lc') || {};
     const principal  = lcLoan.outstanding || 272136.62;
-    const rateAnnual = parseFloat(document.getElementById('lc-sched-rate').value) || 4.5;
+    const rateAnnual = parseFloat(document.getElementById('lc-sched-rate').value) || DOHA.rate * 100;
     const extraPmt   = parseFloat(document.getElementById('lc-sched-extra').value) || 0;
     const r          = rateAnnual / 100 / 12;
-    const emi        = LC_EMI + extraPmt;
+    const emi        = DOHA.emi + extraPmt;
     const mn         = ['','Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 
-    // Build schedule from Jul 2026
     let bal = principal, rows = [], totalInt = 0, crossoverRow = null;
-    let yr = 2026, mo = 7;
+    let { yr, mo } = monthAhead(1);
     let rowNum = 0;
     while (bal > 0.01 && rowNum < 600) {
       rowNum++;
@@ -3569,7 +3616,7 @@ const ODIN = (() => {
 
     // Summary
     const lastRow = rows[rows.length - 1];
-    const payoffLabel = lastRow ? `${mn[lastRow.mo === 1 ? 12 : lastRow.mo - 1]} ${lastRow.mo === 1 ? lastRow.yr - 1 : lastRow.yr}` : '—';
+    const payoffLabel = lastRow ? `${mn[lastRow.mo]} ${lastRow.yr}` : '—';
     document.getElementById('lc-sched-summary').textContent =
       `${rows.length} instalments · payoff ${payoffLabel} · total interest QAR ${Math.round(totalInt).toLocaleString()}` +
       (crossoverRow ? ` · ✦ principal>interest from row ${crossoverRow} (${mn[rows[crossoverRow-1].mo]} ${rows[crossoverRow-1].yr})` : '');
@@ -3613,35 +3660,38 @@ const ODIN = (() => {
     }
   }
 
-  function openLCModal() {
+  async function openLCModal() {
+    await loadCanara();
     const v = view();
     const lcLoan   = v.loans.find(l => l.id === 'lc') || {};
     const outstanding = lcLoan.outstanding || 273157.13;
-    // Principal repaid = 5 EMIs × 6,851 − interest paid ITD = 34,255 − 5,374.92 = 28,880
-    // Do not add accrued interest to repaid — interest accrual ≠ principal repayment
-    const LC_PRINCIPAL_REPAID = 28880;
-    const repaid   = LC_PRINCIPAL_REPAID;
+    const repaid   = Math.round(LC_ORIG - outstanding);
     const pct      = Math.max(0, (LC_ORIG - outstanding) / LC_ORIG * 100).toFixed(1);
 
     const { months: m0, totalInt: int0 } = _lcAmortize(outstanding, 0);
-    // Payoff date from Jul 2026
-    const py0 = 2026 + Math.floor((6 + m0) / 12);
-    const pm0 = ((6 + m0) % 12) + 1;
-    const mn  = ['','Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+    const payoff = monthAhead(m0).label;
+    const set = (id, t) => { const el = document.getElementById(id); if (el) el.textContent = t; };
+    set('lc-payoff', payoff);
+    set('lc-payoff-sub', `planned ${DOHA.planEnd} · bank maturity ${DOHA.maturity}`);
+    set('lc-paid-count', DOHA.paid);
+    set('lc-rate', (DOHA.rate * 100).toFixed(2) + '% p.a.');
+    set('lc-emi', `QAR ${DOHA.emi.toLocaleString()}/mo`);
+    set('lc-plan-end', DOHA.planEnd);
+    set('lc-maturity', DOHA.maturity);
 
     document.getElementById('lc-pct-label').textContent      = pct + '% paid off';
     document.getElementById('lc-bar-fill').style.width       = pct + '%';
     document.getElementById('lc-remaining-label').textContent= 'Remaining: QAR ' + outstanding.toLocaleString('en-QA', {maximumFractionDigits:0});
     document.getElementById('lc-outstanding').textContent    = 'QAR ' + outstanding.toLocaleString('en-QA', {maximumFractionDigits:0});
-    document.getElementById('lc-repaid').textContent         = 'QAR ' + LC_PRINCIPAL_REPAID.toLocaleString();
+    document.getElementById('lc-repaid').textContent         = 'QAR ' + repaid.toLocaleString();
     document.getElementById('lc-repaid-pct').textContent     = pct + '% of loan';
     document.getElementById('lc-fut-int').textContent        = 'QAR ' + int0.toLocaleString();
-    document.getElementById('lc-sim-result').textContent     = `→ Without extra: payoff ${mn[pm0]} ${py0}`;
+    document.getElementById('lc-sim-result').textContent     = `→ Without extra: payoff ${payoff}`;
 
     document.getElementById('lc-sim-slider').value = 0;
     updateLCSim();
     // Reset schedule inputs to defaults then build
-    document.getElementById('lc-sched-rate').value  = 4.5;
+    document.getElementById('lc-sched-rate').value  = (DOHA.rate * 100).toFixed(2);
     document.getElementById('lc-sched-extra').value = 0;
     buildLCSched();
 
@@ -3670,8 +3720,8 @@ const ODIN = (() => {
     const { months: m0, totalInt: int0 } = _lcAmortize(outstanding, 0);
     const { months: mx, totalInt: intx } = _lcAmortize(outstanding, extra);
     const mn = ['','Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
-    const py0 = 2026 + Math.floor((6 + m0) / 12), pm0 = ((6 + m0) % 12) + 1;
-    const pyx = 2026 + Math.floor((6 + mx) / 12), pmx = ((6 + mx) % 12) + 1;
+    const { yr: py0, mo: pm0 } = monthAhead(m0);
+    const { yr: pyx, mo: pmx } = monthAhead(mx);
 
     document.getElementById('lc-sim-extra').textContent = extra > 0 ? 'QAR ' + extra.toLocaleString() + '/mo' : 'QAR 0';
     document.getElementById('lc-sim-result').textContent = extra > 0
@@ -3777,21 +3827,16 @@ const ODIN = (() => {
         assets.fo_cash  *= (1 + 0.065/12);  // F&O cash at ~6.5% conservative
         assets.mf       *= (1 + equityReturnPct/100/12);
 
-        // Apt loan: 9% pa, EMI 36387 + 15000 prepay
+        // Apt loan: Canara rate and EMI from the loan dashboard + 15000 prepay
         if (liab.apt_loan > 0) {
-          const int = liab.apt_loan * 0.09/12;
-          liab.apt_loan = Math.max(0, liab.apt_loan - (36387 + 15000 - int));
+          const int = liab.apt_loan * CANARA.rate/12;
+          liab.apt_loan = Math.max(0, liab.apt_loan - (CANARA.emi + 15000 - int));
         }
 
-        // LC loan: 4.5% pa, QAR 6851/mo, paused first 2 months
+        // Doha loan: rate and EMI from the loan dashboard
         if (liab.lc_loan > 0) {
-          const int_qar = (liab.lc_loan/FX_QAR) * 0.045/12;
-          if (lc_paused_months > 0) {
-            liab.lc_loan += int_qar * FX_QAR; // interest accrues during pause
-            lc_paused_months--;
-          } else {
-            liab.lc_loan = Math.max(0, liab.lc_loan - (6851 - int_qar)*FX_QAR);
-          }
+          const int_qar = (liab.lc_loan/FX_QAR) * DOHA.rate/12;
+          liab.lc_loan = Math.max(0, liab.lc_loan - (DOHA.emi - int_qar)*FX_QAR);
         }
       }
 

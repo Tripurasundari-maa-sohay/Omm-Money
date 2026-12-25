@@ -642,7 +642,8 @@
         <span style="font-weight:600;color:var(--gold);" id="jewel-22k-rate-box">₹—/g</span>
       </div>
       <div class="row-line"><span class="name">Jewellery <span class="sub" id="jewel-rate">—</span></span><span class="val" id="a-jewel">—</span></div>
-      <div class="row-line"><span class="name">Malabar Scheme <span class="sub" id="malabar-rate">—</span></span><span class="val" id="a-malabar">—</span></div>
+      <div class="row-line"><span class="name">Malabar Plan <span class="sub" id="malabar-rate">—</span></span><span class="val" id="a-malabar">—</span></div>
+      <div class="row-line"><span class="name">Senco Plan <span class="sub" id="senco-rate">—</span></span><span class="val" id="a-senco">—</span></div>
       <div class="total-line"><span class="name">Subtotal</span><span class="val" id="a-gold-tot">—</span></div>
     </div>
 
@@ -1512,6 +1513,10 @@ const ODIN = (() => {
 
     const jewel_inr        = jewel_g * jewel22kRate;         // jewellery valued at 22K India rate
     const malabar_inr      = malabar_g * malabarRate;        // Malabar scheme valued at 22K India retail
+    // Senco plan: 22K India (Kolkata) store rate entered by hand; falls back to the estimate
+    const senco_g          = num('senco_grams', a.senco_grams || 0);
+    const sencoRate        = num('senco_rate_inr_per_g', a.senco_rate_inr_per_g || 0) || indiaGoldRate * 0.9167 * 1.05;
+    const senco_inr        = senco_g * sencoRate;
     const apt_mkt          = num('apartment_market_value', a.apartment_market_value || 0);
     const lc_qar           = num('land_cruiser_resale_qar', a.land_cruiser_resale_qar || 0);
     const lc_qar_inr       = lc_qar * fx.qar_to_inr;
@@ -1570,7 +1575,7 @@ const ODIN = (() => {
     }, { USD: 0, INR: 0, QAR: 0 });
     const exposureAssets = {
       USD: us_stocks_usd * fx.usd_to_inr + (customByCcy.USD || 0),
-      INR: india_stocks_inr + fo_inr + india_mutual_fund_inr + jewel_inr + malabar_inr + apt_mkt + cash_in_inr + (customByCcy.INR || 0),
+      INR: india_stocks_inr + fo_inr + india_mutual_fund_inr + jewel_inr + malabar_inr + senco_inr + apt_mkt + cash_in_inr + (customByCcy.INR || 0),
       QAR: (banksQA.reduce((s,b)=>s+b.balance_qar,0) + lc_qar + grat_qar) * fx.qar_to_inr + (customByCcy.QAR || 0)
     };
     // Liabilities (negative)
@@ -1603,7 +1608,7 @@ const ODIN = (() => {
 
     return {
       india_stocks_inr, us_stocks_usd, us_stocks_inr, fo_inr, india_mutual_fund_inr,
-      jewel_g, jewel_inr, malabar_g, malabar_inr,
+      jewel_g, jewel_inr, malabar_g, malabar_inr, senco_g, senco_inr, sencoRate,
       indiaGoldRate, intlGoldRate, jewel22kRate, malabarRate,
       apt_mkt, apt_loan: aptLoan, apt_equity,
       lc_qar, lc_loan_qar: lcLoanQAR, lc_qar_inr, lc_loan_qar_inr: lcLoanQAR_INR, veh_equity_inr,
@@ -1727,7 +1732,9 @@ const ODIN = (() => {
     document.getElementById('malabar-rate').textContent  = `(${v.malabar_g.toFixed(2)}g · 22K ₹${Math.round(v.malabarRate).toLocaleString('en-IN')}/g · ${mSrc})`;
     document.getElementById('a-jewel').textContent       = fmtINR(v.jewel_inr);
     document.getElementById('a-malabar').textContent     = fmtINR(v.malabar_inr);
-    document.getElementById('a-gold-tot').textContent    = fmtINR(v.jewel_inr + v.malabar_inr);
+    document.getElementById('a-gold-tot').textContent    = fmtINR(v.jewel_inr + v.malabar_inr + v.senco_inr);
+    document.getElementById('senco-rate').textContent = `(${v.senco_g.toFixed(3)}g · 22K ₹${Math.round(v.sencoRate).toLocaleString('en-IN')}/g · India${S.seed.assets.senco_rate_date ? ' ' + S.seed.assets.senco_rate_date : ''})`;
+    document.getElementById('a-senco').textContent  = fmtINR(v.senco_inr);
 
     document.getElementById('a-apt-mkt').textContent  = fmtINR(v.apt_mkt);
     document.getElementById('a-apt-loan').textContent = '(' + fmtINR(v.apt_loan) + ')';
@@ -1853,7 +1860,7 @@ const ODIN = (() => {
     const goldbeesInr = S.portfolio.goldbees_inr || 0;
     const goldUsInr = (S.portfolio.gold_us_usd || 0) * S.fx.usd_to_inr;
     const cats = [
-      { key: 'gold',    val: v.jewel_inr + v.malabar_inr + goldbeesInr + goldUsInr, color: '#d9a441' },
+      { key: 'gold',    val: v.jewel_inr + v.malabar_inr + v.senco_inr + goldbeesInr + goldUsInr, color: '#d9a441' },
       { key: 'cash',    val: v.cash_tot_inr + v.grat_inr + receivablesCustom, color: '#4ade80' },
       { key: 'equity',  val: (v.india_stocks_inr - goldbeesInr) + (v.us_stocks_inr - goldUsInr) + v.fo_inr + v.india_mutual_fund_inr, color: '#60a5fa' },
       { key: 're',      val: v.apt_mkt + reCustom + v.lc_qar_inr, color: '#f97316' },
@@ -1869,7 +1876,7 @@ const ODIN = (() => {
     });
 
     // Gold sub-breakdown: physical (jewellery + Malabar) vs India ETF vs US ETF
-    const physicalGoldInr = v.jewel_inr + v.malabar_inr;
+    const physicalGoldInr = v.jewel_inr + v.malabar_inr + v.senco_inr;
     const goldSubEl = document.getElementById('mtx-gold-sub');
     if (goldSubEl) {
       goldSubEl.innerHTML = `Physical ${fmtINR(physicalGoldInr)}<br>GOLDBEES (IN) ${fmtINR(goldbeesInr)}<br>Gold ETF (US) ${fmtINR(goldUsInr)}`;
@@ -1879,7 +1886,7 @@ const ODIN = (() => {
     const catLabels = { gold: '🏆 Gold', cash: '💵 Cash+Gratuity', equity: '📊 Equity', re: '🏠 RE+Vehicles' };
     const detail = {
       gold: [
-        { label: 'Physical (Jewellery + Malabar)', val: physicalGoldInr },
+        { label: 'Physical (Jewellery + plans)', val: physicalGoldInr },
         { label: 'GOLDBEES (India ETF)', val: goldbeesInr },
         { label: 'Gold ETF (US · GLDM)', val: goldUsInr },
       ],
@@ -2015,6 +2022,7 @@ const ODIN = (() => {
         { label: 'India Mutual Fund', val: v.india_mutual_fund_inr },
         { label: 'Gold — Jewellery', val: v.jewel_inr },
         { label: 'Gold — Malabar', val: v.malabar_inr },
+        { label: 'Gold — Senco', val: v.senco_inr },
         { label: 'Apartment', val: v.apt_mkt },
         { label: 'India Banks (cash)', val: v.cash_in_inr },
         ...(v.customAssets || []).filter(a => a.ccy === 'INR' || !a.ccy).map(a => ({ label: a.label, val: a.value_inr })),
@@ -2220,7 +2228,7 @@ const ODIN = (() => {
     // Per-category breakdown
     const cats = [
       { label: '📊 Equities',     val: v.india_stocks_inr + v.us_stocks_inr + v.fo_inr + v.india_mutual_fund_inr },
-      { label: '🏆 Gold',         val: v.jewel_inr + v.malabar_inr },
+      { label: '🏆 Gold',         val: v.jewel_inr + v.malabar_inr + v.senco_inr },
       { label: '🏠 Real Estate',  val: v.apt_mkt + (v.customAssetsByCategory['Real Estate'] || []).reduce((s,a)=>s+a.value_inr,0) },
       { label: '🚗 Vehicles',     val: v.lc_qar_inr },
       { label: '💵 Cash · Banks', val: v.cash_tot_inr },
@@ -2803,7 +2811,9 @@ const ODIN = (() => {
     { key: 'fo_margin_used',           label: 'F&O Margin Used',               ccy: 'INR', section: 'Equities' },
     { key: 'india_mutual_fund_inr',    label: 'India Mutual Fund',             ccy: 'INR', section: 'Equities' },
     { key: 'gold_jewellery_grams',     label: 'Gold Jewellery Grams',          ccy: 'g',   section: 'Gold' },
-    { key: 'malabar_grams',            label: 'Malabar Scheme Grams',          ccy: 'g',   section: 'Gold' },
+    { key: 'malabar_grams',            label: 'Malabar Plan Grams',            ccy: 'g',   section: 'Gold' },
+    { key: 'senco_grams',              label: 'Senco Plan Grams',              ccy: 'g',   section: 'Gold' },
+    { key: 'senco_rate_inr_per_g',     label: 'Senco 22K Rate (India)',        ccy: 'INR', section: 'Gold' },
     { key: 'apartment_market_value',   label: 'Apartment Market Value (★)',    ccy: 'INR', section: 'Real Estate' },
     { key: 'land_cruiser_resale_qar',  label: 'LC Resale Value (★ quarterly)', ccy: 'QAR', section: 'Vehicles' },
     { key: 'gratuity_qar',             label: 'Gratuity Accumulated',          ccy: 'QAR', section: 'Retirement' }
@@ -3051,6 +3061,7 @@ const ODIN = (() => {
     'breakdown.eq_india_mf':     'Equities · India MF',
     'breakdown.gold_jewellery':  'Gold · Jewellery',
     'breakdown.gold_malabar':    'Gold · Malabar',
+    'breakdown.gold_senco':      'Gold · Senco',
     'breakdown.gold_jewel_grams':'Gold · Jewellery (grams)',
     'breakdown.gold_malabar_grams':'Gold · Malabar (grams)',
     'breakdown.re_apartment':    'Real Estate · Apartment',

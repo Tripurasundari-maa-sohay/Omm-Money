@@ -153,8 +153,10 @@ def compute_nw(seed, prices_data, cost, fx_rate_live):
     jewel_inr = jewel_g * jewel_rate
 
     malabar_g    = a.get("malabar_grams", 0)
-    malabar_rate = a.get("malabar_rate_inr_per_g", gold_rate)
+    live_qar = ((read_local_json(PATHS["indices"], {}) or {}).get("malabar_gold_qatar") or {}).get("rate_22k_qar_per_g") or 0
+    malabar_rate = a.get("malabar_rate_inr_per_g") or live_qar * qar_to_inr or gold_rate
     malabar_inr  = malabar_g * malabar_rate
+    senco_inr    = (a.get("senco_grams", 0) or 0) * (a.get("senco_rate_inr_per_g", 0) or gold_rate)
 
     # F&O corpus = cash + margin used (index.html sums BOTH; snapshot was
     # missing fo_margin_used → ~₹59L undercount; fixed 2026-06-10).
@@ -175,7 +177,7 @@ def compute_nw(seed, prices_data, cost, fx_rate_live):
     )
 
     usd_assets = us_mv_usd * usd_to_inr
-    inr_assets = (india_mv_inr + fo_inr + mf_inr + jewel_inr + malabar_inr
+    inr_assets = (india_mv_inr + fo_inr + mf_inr + jewel_inr + malabar_inr + senco_inr
                   + apt_inr + cash_in_inr + custom_inr)
     qar_assets = (cash_qa_inr + lc_qar * qar_to_inr + grat_qar * qar_to_inr)
     assets_tot = usd_assets + inr_assets + qar_assets
@@ -203,6 +205,7 @@ def compute_nw(seed, prices_data, cost, fx_rate_live):
         # Gold
         "gold_jewellery":    round(jewel_inr, 2),
         "gold_malabar":      round(malabar_inr, 2),
+        "gold_senco":        round(senco_inr, 2),
         "gold_jewel_grams":  round(jewel_g, 3),
         "gold_malabar_grams": round(malabar_g, 3),
         # Real estate

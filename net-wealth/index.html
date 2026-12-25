@@ -2311,21 +2311,15 @@ const ODIN = (() => {
     return inWindow.length ? inWindow : hist.slice(-1);
   }
 
-  // Trailing 30-day median: the "typical" level, barely moved by one-off spikes or bad entries
-  function medianLine(data, values) {
-    const t = data.map(d => new Date(d.date).getTime());
-    const med = values.map((_, i) => {
-      const w = values.slice(0, i + 1).filter((v, j) => t[i] - t[j] < 30 * 86400000 && v > 0).sort((a, b) => a - b);
-      if (!w.length) return null;
-      const m = Math.floor(w.length / 2);
-      return w.length % 2 ? w[m] : (w[m - 1] + w[m]) / 2;
-    });
-    const last = med[med.length - 1];
-    const cs = getComputedStyle(document.documentElement);
+  // Flat line at the average of all data points: white in dark mode, red in light mode
+  function averageLine(values) {
+    const pts = values.filter(v => v > 0);
+    const avg = pts.length ? pts.reduce((x, y) => x + y, 0) / pts.length : null;
+    const light = document.documentElement.getAttribute('data-theme') === 'light';
     return {
-      label: '30-day median' + (last ? ' · ₹' + last.toFixed(2) + ' Cr' : ''),
-      data: med, borderColor: cs.getPropertyValue('--text-sec').trim() || '#948a73',
-      borderDash: [6, 4], borderWidth: 2, pointRadius: 0, fill: false, tension: 0.3
+      label: 'Average' + (avg ? ' · ₹' + avg.toFixed(2) + ' Cr' : ''),
+      data: values.map(() => avg), borderColor: light ? '#d32f2f' : '#ffffff',
+      backgroundColor: 'transparent', borderWidth: 2, pointRadius: 0, fill: false, tension: 0
     };
   }
 
@@ -2353,7 +2347,7 @@ const ODIN = (() => {
           borderColor: _gold,
           backgroundColor: _bgFill,
           fill: true, tension: 0.3, pointRadius: 3, pointBackgroundColor: _gold
-        }, medianLine(data, values)]
+        }, averageLine(values)]
       },
       options: {
         responsive: true, maintainAspectRatio: false,
@@ -2394,7 +2388,7 @@ const ODIN = (() => {
         label, data: values,
         borderColor: _color, backgroundColor: _fill,
         fill: true, tension: 0.3, pointRadius: 3, pointBackgroundColor: _color
-      }, medianLine(data, values)] },
+      }, averageLine(values)] },
       options: {
         responsive: true, maintainAspectRatio: false,
         plugins: { legend: { labels: { color: _sec } } },
